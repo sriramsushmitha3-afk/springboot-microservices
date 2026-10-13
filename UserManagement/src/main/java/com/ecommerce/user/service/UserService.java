@@ -14,11 +14,13 @@ import com.ecommerce.user.builder.UserBuilder;
 import com.ecommerce.user.dao.UserRepository;
 import com.ecommerce.user.dto.request.AddressUpdateRequest;
 import com.ecommerce.user.dto.request.UpdateOwnProfileRequest;
+import com.ecommerce.user.dto.request.UpdatePasswordRequest;
 import com.ecommerce.user.dto.request.UserCreateRequest;
 import com.ecommerce.user.dto.request.UserRoleStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserUpdateRequest;
 import com.ecommerce.user.dto.response.UserResponse;
+import com.ecommerce.user.exceptions.InvalidUserException;
 import com.ecommerce.user.exceptions.UserNotFoundException;
 import com.ecommerce.user.model.User;
 
@@ -109,5 +111,20 @@ public class UserService {
 		User savedUser = userRepository.save(user);
 		return UserBuilder.buildUserResponseFromUser(savedUser);
 	}
-	
+
+	public UserResponse changeOwnPassword(@Valid UpdatePasswordRequest updatePasswordRequest) {
+		String name = SecurityContextHolder.getContext().getAuthentication().getName();
+		User user = userRepository.findByEmail(name).orElseThrow(()->new UserNotFoundException("User not found with this email:"+name));
+
+		if(passwordEncoder.matches(updatePasswordRequest.getOldPassword(),user.getPassword() )) {
+			user.setPassword(passwordEncoder.encode(updatePasswordRequest.getNewPassword()));
+			userRepository.save(user);
+		}
+		else {
+			
+			throw new InvalidUserException("Old password is incorrect");
+		}
+		return UserBuilder.buildUserResponseFromUser(user);
+	}
+
 }

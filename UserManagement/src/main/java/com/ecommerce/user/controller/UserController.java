@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ecommerce.user.dao.UserRepository;
 import com.ecommerce.user.dto.request.UpdateOwnProfileRequest;
+import com.ecommerce.user.dto.request.UpdatePasswordRequest;
 import com.ecommerce.user.dto.request.UserCreateRequest;
 import com.ecommerce.user.dto.request.UserRoleStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserStatusUpdateRequest;
@@ -77,6 +78,12 @@ public class UserController {
 	@PutMapping("/me")
 	public UserResponse updateOwnProfile(@Valid @RequestBody UpdateOwnProfileRequest ownProfileRequest) {
 		return userService.updateOwnProfile(ownProfileRequest);
+		
+	}
+	
+	@PutMapping("/me/password")
+	public  UserResponse changeOwnPassword(@Valid @RequestBody UpdatePasswordRequest updatePasswordRequest) {
+		return userService.changeOwnPassword(updatePasswordRequest);
 		
 	}
 	
