@@ -20,6 +20,9 @@ import com.ecommerce.user.dto.request.UserRoleStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserUpdateRequest;
 import com.ecommerce.user.dto.response.UserResponse;
+import com.ecommerce.user.enums.AccountStatus;
+import com.ecommerce.user.enums.Role;
+import com.ecommerce.user.exceptions.IllegalArgumentException;
 import com.ecommerce.user.exceptions.InvalidUserException;
 import com.ecommerce.user.exceptions.UserNotFoundException;
 import com.ecommerce.user.model.User;
@@ -125,6 +128,20 @@ public class UserService {
 			throw new InvalidUserException("Old password is incorrect");
 		}
 		return UserBuilder.buildUserResponseFromUser(user);
+	}
+
+	public List<UserResponse> getUsersByFilters(String email, String role,String accountStatus) {
+		
+		Role roleEnum = (role == null || role.isBlank())
+		        ? null : Role.valueOf(role.trim().toUpperCase());
+
+		AccountStatus statusEnum = (accountStatus == null || accountStatus.isBlank())
+		        ? null : AccountStatus.valueOf(accountStatus.trim().toUpperCase());
+		
+		 List<User> usersByFilters = userRepository.findByFilters(email, roleEnum,statusEnum);
+		 return usersByFilters.stream().map(UserBuilder::buildUserResponseFromUser).toList();
+		 
+		 
 	}
 
 }

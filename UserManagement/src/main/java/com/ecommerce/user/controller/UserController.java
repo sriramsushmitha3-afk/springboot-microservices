@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,6 +24,8 @@ import com.ecommerce.user.dto.request.UserRoleStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserStatusUpdateRequest;
 import com.ecommerce.user.dto.request.UserUpdateRequest;
 import com.ecommerce.user.dto.response.UserResponse;
+import com.ecommerce.user.enums.AccountStatus;
+import com.ecommerce.user.enums.Role;
 import com.ecommerce.user.service.UserService;
 
 import jakarta.validation.Valid;
@@ -90,6 +93,15 @@ public class UserController {
 	@PatchMapping("/{userId}/status")
 	public UserResponse updateUserStatusById(@PathVariable long userId, @Valid @RequestBody UserStatusUpdateRequest request) {
 		return userService.updateUserStatusById(userId, request);
+		
+	}
+	
+	@GetMapping("/search")
+	public List<UserResponse> getUsersByFilters(@RequestParam(required = false) String email, 
+												@RequestParam(required = false) String role,
+												@RequestParam(required = false) String accountStatus ){
+		
+		return userService.getUsersByFilters(email,role,accountStatus);
 		
 	}
 

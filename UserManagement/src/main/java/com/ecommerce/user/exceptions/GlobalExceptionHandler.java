@@ -65,4 +65,13 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST)
 							.body(errorResponse);
 	}
+	
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException ex, WebRequest request){
+		System.out.println("Inside IllegalArgumentException handler");
+		String path= request.getDescription(false).replace("uri=", "");
+		ErrorResponse errorResponse= new ErrorResponse(HttpStatus.BAD_REQUEST.value(),HttpStatus.BAD_REQUEST.getReasonPhrase(),ex.getMessage(),path);
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+		
+	}
 }
